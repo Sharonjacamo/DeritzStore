@@ -29,6 +29,7 @@ class ClientActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        StoreData.initialize(applicationContext)
         setContentView(R.layout.activity_client)
 
         ViewCompat.setOnApplyWindowInsetsListener(
@@ -259,7 +260,16 @@ class ClientActivity : AppCompatActivity() {
                 R.string.confirm
             ) { _, _ ->
 
-                viewModel.deleteClient(id)
+                try {
+                    viewModel.deleteClient(id)
+                } catch (error: Exception) {
+                    AlertDialog.Builder(this)
+                        .setTitle("Cannot delete client")
+                        .setMessage(error.message ?: "Unable to delete")
+                        .setPositiveButton("OK", null)
+                        .show()
+                    return@setPositiveButton
+                }
 
                 Toast.makeText(
                     this,

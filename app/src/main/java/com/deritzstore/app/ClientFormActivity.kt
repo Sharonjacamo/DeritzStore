@@ -31,6 +31,7 @@ class ClientFormActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        StoreData.initialize(applicationContext)
         setContentView(R.layout.activity_client_form)
 
         ViewCompat.setOnApplyWindowInsetsListener(

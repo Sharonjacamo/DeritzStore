@@ -1,93 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/main"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:fillViewport="true"
-    android:background="#F8FAFC">
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="20dp">
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/map"
-            android:textSize="26sp"
-            android:textStyle="bold"
-            android:textColor="#172033"
-            android:layout_marginBottom="16dp" />
-
-        <ImageView
-            android:id="@+id/ivMapPreview"
-            android:layout_width="match_parent"
-            android:layout_height="260dp"
-            android:src="@android:drawable/ic_dialog_map"
-            android:background="#E0ECFF"
-            android:scaleType="centerInside"
-            android:contentDescription="@string/map_preview"
-            android:layout_marginBottom="20dp" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/clients"
-            android:textStyle="bold" />
-
-        <TextView
-            android:id="@+id/tvMapClient"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/no_client_selected"
-            android:textSize="18sp"
-            android:padding="14dp"
-            android:background="#E6EDF7"
-            android:layout_marginBottom="16dp" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/delivery_address"
-            android:textStyle="bold" />
-
-        <TextView
-            android:id="@+id/tvMapAddress"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/no_address"
-            android:padding="14dp"
-            android:background="#FFF1DB"
-            android:layout_marginBottom="16dp" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/delivery_status"
-            android:textStyle="bold" />
-
-        <TextView
-            android:id="@+id/tvMapDeliveryStatus"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/scheduled"
-            android:padding="14dp"
-            android:background="#DFF7E7"
-            android:layout_marginBottom="20dp" />
-
-        <Button
-            android:id="@+id/btnDirections"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/get_directions" />
-
-        <Button
-            android:id="@+id/btnSaveLocation"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/save_location" />
-
+    android:id="@+id/main" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="#F8FAFC" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="16dp">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Delivery map" android:textStyle="bold" android:textSize="24sp" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Select a delivery to inspect its location. Map tiles require Internet."
+            android:layout_marginTop="8dp" />
+        <Spinner android:id="@+id/deliverySelector" android:layout_width="match_parent"
+            android:layout_height="52dp" android:contentDescription="Select delivery" />
+        <WebView android:id="@+id/deliveryWebMap" android:layout_width="match_parent"
+            android:layout_height="350dp" android:layout_marginVertical="8dp" />
+        <Button android:id="@+id/btnShowAll" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="Show all delivery pins" />
+        <Button android:id="@+id/btnMyLocation" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="Show my GPS location" />
+        <Button android:id="@+id/btnSaveGps" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="Save GPS to selected delivery" />
+        <TextView android:id="@+id/tvMapClient" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:padding="10dp" android:text="Client" />
+        <TextView android:id="@+id/tvMapAddress" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:padding="10dp" android:text="Address" />
+        <TextView android:id="@+id/tvMapDeliveryStatus" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:padding="10dp" android:text="Status" />
+        <Button android:id="@+id/btnDirections" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="Navigate to delivery" />
+        <Button android:id="@+id/btnSaveLocation" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="Manage deliveries and addresses" />
     </LinearLayout>
 </ScrollView>

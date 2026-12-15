@@ -1,0 +1,17 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
+<style>html,body,#map{height:100%;margin:0;padding:0}#warning{position:absolute;top:4px;left:4px;background:#fff8;padding:4px;z-index:900;font:12px Arial}</style></head>
+<body><div id="map"></div><div id="warning">© OpenStreetMap contributors • Internet required</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script><script>
+var map=L.map('map').setView([9.93,-84.08],7);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap contributors',maxZoom:19}).addTo(map);
+var deliveryLayer=L.featureGroup().addTo(map), myMarker=null;
+function renderDeliveries(rows){ deliveryLayer.clearLayers(); rows.forEach(function(r){
+  if(!Number.isFinite(r.lat)||!Number.isFinite(r.lon))return;
+  var marker=L.marker([r.lat,r.lon]).addTo(deliveryLayer);
+  marker.bindPopup(document.createTextNode(r.label));
+});showAllDeliveries(); }
+function showAllDeliveries(){if(deliveryLayer.getLayers().length)map.fitBounds(deliveryLayer.getBounds().pad(.15));}
+function focusPoint(lat,lon){map.setView([lat,lon],16);}
+function showMyLocation(lat,lon){ if(myMarker)map.removeLayer(myMarker);myMarker=L.circleMarker([lat,lon],{radius:9,color:'#106bd1',fillOpacity:.9}).addTo(map);myMarker.bindPopup('My current location');map.setView([lat,lon],15);}
+</script></body></html>
