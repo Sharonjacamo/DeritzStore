@@ -82,3 +82,44 @@ Se utilizarán cuadros de diálogo para confirmar acciones importantes, por ejem
 ## Avance de prueba
 
 Se realiza este cambio desde la rama prueba01 para comprobar el flujo de trabajo mediante Pull Request.
+
+
+## Tarea 6 - Implementación de base de datos y funcionalidades
+
+### Descripción de la tarea
+
+En esta entrega se amplió la funcionalidad de DeritzStore mediante la implementación de una base de datos local utilizando Room y SQLite, con el objetivo de almacenar y administrar la información de la aplicación.
+
+Se continuó trabajando con Kotlin, XML, Activities, ViewModels, Repository, Entity y DAO, siguiendo la estructura desarrollada durante el curso de Dispositivos Móviles.
+
+### Funcionalidades implementadas
+
+- **Gestión de clientes:** registro, consulta, búsqueda, actualización y eliminación de clientes.
+- **Gestión de productos:** registro de productos con nombre, marca, talla, color, precios y existencias.
+- **Fotografías:** acceso a la cámara del dispositivo y a la galería para agregar imágenes de productos y comprobantes.
+- **Gestión de ventas:** registro y consulta de ventas, cálculo de totales y control de inventario.
+- **Ventas al detalle y al por mayor:** aplicación de precios según la cantidad de productos adquiridos.
+- **Gestión de pagos:** registro de pagos y abonos, consulta de saldos pendientes.
+- **Gestión de entregas:** administración de direcciones y estados de entrega.
+- **Mapa y ubicación:** visualización de ubicaciones y acceso a funciones de GPS y navegación.
+- **Búsquedas:** localización de registros para consultar y modificar información.
+- **Diálogos de confirmación:** confirmación antes de actualizar o eliminar registros.
+- **Validaciones:** comprobación de datos requeridos en los formularios.
+- **Base de datos Room:** implementación de entidades, interfaces DAO y repositorios para el almacenamiento local.
+
+
+### Pruebas realizadas
+
+Se compiló y ejecutó la aplicación en un dispositivo físico Xiaomi Android.
+
+Se realizaron pruebas de navegación y de las funcionalidades principales de la aplicación. Se incorporó almacenamiento local mediante Room para conservar los registros de la tienda.
+
+
+### Video de demostración - Tarea 6
+
+Se realizó una grabación de la aplicación ejecutándose en un dispositivo Android, explicando las funcionalidades desarrolladas.
+
+**Enlace del video:**
+
+[Ver demostración de DeritzStore - Tarea 6](https://drive.google.com/file/d/1yIpbvDy3msHMPfFtxlMQI73mSiZDRPgj/view?usp=sharing)
+
